@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f1eb" />
+    <meta name="description" content="A calm, simple alarm clock for a more intentional morning." />
+    <title>Daybreak — Alarm clock</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Daybreak home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>daybreak</span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> YOUR PERSONAL ALARM</span>
+      </header>
+
+      <section class="clock-card" aria-labelledby="greeting">
+        <div class="clock-copy">
+          <p class="eyebrow"><span class="sun-icon" aria-hidden="true">☼</span> A LITTLE SPACE TO RESET</p>
+          <h1 id="greeting">Make tomorrow<br />a good morning.</h1>
+          <p class="intro">A quieter way to wake up. Set your alarm, then leave the rest to us.</p>
+        </div>
+        <div class="clock-readout" aria-label="Current local time">
+          <time id="current-time" class="current-time">--:--</time>
+          <div class="clock-meta"><span id="current-period">--</span><span class="meta-divider"></span><span id="current-date">Loading date</span></div>
+        </div>
+
+        <div class="horizon" aria-hidden="true">
+          <div class="horizon-sun"></div>
+          <div class="horizon-line"></div>
+          <span class="horizon-label horizon-label-left">A NEW DAY</span>
+          <span class="horizon-label horizon-label-right">TAKE IT SLOW</span>
+        </div>
+      </section>
+
+      <section class="alarm-panel" aria-labelledby="alarm-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR NEXT WAKE-UP</p>
+            <h2 id="alarm-title">Alarm</h2>
+          </div>
+          <label class="toggle-control" for="alarm-enabled">
+            <span class="sr-only">Enable alarm</span>
+            <input id="alarm-enabled" type="checkbox" role="switch" aria-label="Enable alarm" />
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
+          </label>
+        </div>
+
+        <div class="alarm-content">
+          <div class="time-entry">
+            <label class="sr-only" for="alarm-time">Alarm time</label>
+            <input id="alarm-time" type="time" value="07:00" aria-describedby="alarm-hint" />
+            <span class="time-caption" id="alarm-hint">LOCAL TIME · REPEATS DAILY</span>
+          </div>
+          <div class="alarm-summary" aria-live="polite">
+            <div class="summary-icon" aria-hidden="true">↗</div>
+            <p id="alarm-status">Alarm is off. Turn it on when you're ready.</p>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <div class="sound-label"><span class="sound-icon" aria-hidden="true">♫</span><span><strong>Gentle chime</strong><small>Soft repeating tone</small></span></div>
+          <span class="audio-note"><span class="audio-indicator"></span> SOUND ON</span>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>Made for slower mornings.</span><span>Keep this tab open for your alarm.</span></footer>
+    </main>
+
+    <div id="ringing-dialog" class="ringing-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="ringing-title" aria-describedby="ringing-message">
+      <div class="ringing-card">
+        <div class="ringing-icon" aria-hidden="true">☼</div>
+        <p class="eyebrow">A NEW DAY IS HERE</p>
+        <h2 id="ringing-title">Good morning.</h2>
+        <p id="ringing-message">Your alarm is ringing. Take a breath before you begin.</p>
+        <div class="ringing-actions">
+          <button id="snooze-button" class="button button-secondary" type="button">Snooze 5 min</button>
+          <button id="stop-button" class="button button-primary" type="button">I'm awake</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
