@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "start": "npm start",
+  "port": 4173,
+  "build": [
+    {
+      "name": "Build static site",
+      "run": "npm run build"
+    }
+  ]
+}

@@ -20,4 +20,4 @@ createServer(async (request, response) => {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     response.end("Not found");
   }
-}).listen(3000, "127.0.0.1", () => console.log("Daybreak is available at http://localhost:3000"));
+}).listen(Number(process.env.PORT ?? 3000), "0.0.0.0", () => console.log(`Daybreak is available on port ${process.env.PORT ?? 3000}`));
