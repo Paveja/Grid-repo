@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "start": "npm --prefix school-site run preview -- --host 0.0.0.0 --port $PORT --strictPort",
+  "port": 4173,
+  "install": [
+    {
+      "name": "Install school website dependencies",
+      "check": "test -d school-site/node_modules && test -f school-site/package-lock.json",
+      "run": "npm ci --prefix school-site"
+    }
+  ],
+  "build": [
+    {
+      "name": "Build school website",
+      "run": "npm --prefix school-site run build"
+    }
+  ]
+}
